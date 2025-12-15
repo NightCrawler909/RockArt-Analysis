@@ -1,0 +1,150 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+bin/
+include/
+lib/
+pyvenv.cfg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+.sublime-project
+.sublime-workspace
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+
+# Testing
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Models and Data
+models/*.h5
+models/*.pkl
+models/*.pickle
+data/raw/*
+data/processed/*
+data/shapes/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/shapes/.gitkeep
+
+# Exports
+exports/*
+!exports/.gitkeep
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Large files
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# IDE settings
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/launch.json
+.vscode/extensions.json
+
+# Dependencies lockfile (optional)
+Pipfile.lock
+poetry.lock
+
+# Node / frontend artifacts
+node_modules/
+rock-art-analysis/frontend/node_modules/
+rock-art-analysis/frontend/dist/
+rock-art-analysis/frontend/.vite/
+rock-art-analysis/frontend/.turbo/
+rock-art-analysis/backend/app/.venv/
+rock-art-analysis/backend/app/data/**
+!rock-art-analysis/backend/app/data/
+!rock-art-analysis/backend/app/data/.gitkeep
+!rock-art-analysis/backend/app/data/raw/
+!rock-art-analysis/backend/app/data/raw/.gitkeep
+!rock-art-analysis/backend/app/data/processed/
+!rock-art-analysis/backend/app/data/processed/.gitkeep
+!rock-art-analysis/backend/app/data/shapes/
+!rock-art-analysis/backend/app/data/shapes/.gitkeep
+rock-art-analysis/backend/app/exports/**
+!rock-art-analysis/backend/app/exports/
+!rock-art-analysis/backend/app/exports/.gitkeep
+rock-art-analysis/backend/app/logs/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre
+.pyre/
+
+# Streamlit
+.streamlit/secrets.toml
