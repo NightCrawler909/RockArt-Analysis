@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE ?? "http://127.0.0.1:8000";
+export const API_BASE = import.meta.env.VITE_API_BASE ?? "http://127.0.0.1:8000";
 
 const request = async (path, options = {}) => {
   const response = await fetch(`${API_BASE}${path}`, options);
@@ -32,6 +32,13 @@ export const api = {
     });
   },
 
+  reprocessImage: (imagePath) =>
+    request("/segment/reprocess", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ image_path: imagePath }),
+    }),
+
   search: ({ shape_id, limit }) => {
     if (!shape_id) {
       throw new Error("shape_id is required");
@@ -58,5 +65,19 @@ export const api = {
   trainClassifier: () =>
     request("/train/classifier", {
       method: "POST",
+    }),
+
+  updateLabel: ({ shape_id, label, confidence = 1, user_id = "dashboard" }) =>
+    request("/labels/update", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ shape_id, label, confidence, user_id }),
+    }),
+
+  batchUpdateLabels: (updates) =>
+    request("/labels/batch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ updates }),
     }),
 };

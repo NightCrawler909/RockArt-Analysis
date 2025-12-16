@@ -1,25 +1,44 @@
 import { Outlet, NavLink, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  UploadCloud,
+  Archive,
   Cpu,
+  LayoutDashboard,
+  Layers,
   Search,
-  ListChecks,
+  Settings,
+  Sparkles,
+  Tags,
+  UploadCloud,
 } from "lucide-react";
 import { usePipeline } from "../context/PipelineContext.jsx";
 
 const NAV_ITEMS = [
-  { label: "Upload", to: "upload", icon: UploadCloud },
-  { label: "Embeddings", to: "embeddings", icon: Cpu },
-  { label: "Search", to: "search", icon: Search },
-  { label: "Results", to: "results", icon: ListChecks },
+  { label: "Dashboard", to: "overview", icon: LayoutDashboard },
+  { label: "Upload & Process", to: "upload", icon: UploadCloud },
+  { label: "Segment & Embed", to: "segment", icon: Layers },
+  { label: "Batch Labeling", to: "labeling", icon: Tags },
+  { label: "Similarity Search", to: "search", icon: Search },
+  { label: "Train Model", to: "train", icon: Cpu },
+  { label: "Predict", to: "predict", icon: Sparkles },
+  { label: "Export", to: "export", icon: Archive },
+  { label: "Settings", to: "settings", icon: Settings },
 ];
 
 export default function DashboardLayout() {
-  const { shapeIds, embeddingsReady } = usePipeline();
+  const { shapeIds, embeddingsReady, preferences } = usePipeline();
+  const containerWidth = preferences.compactMode ? "max-w-6xl" : "max-w-5xl";
+  const paddingClass = preferences.compactMode ? "px-4 py-6 sm:px-6" : "px-4 py-8 sm:px-8";
+  const shellGradient =
+    preferences.theme === "sandstone"
+      ? "bg-gradient-to-br from-orange-950 via-amber-900 to-stone-900"
+      : "bg-gradient-to-br from-night-900 via-night-800 to-slate-900";
+  const motionProps = preferences.motionEnabled
+    ? { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.35, ease: "easeOut" } }
+    : { initial: false };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-night-900 via-night-800 to-slate-900 text-slate-100">
+    <div className={`min-h-screen ${shellGradient} text-slate-100`}>
       <div className="flex min-h-screen">
         <aside className="hidden w-64 flex-shrink-0 border-r border-white/5 bg-slate-950/40 p-6 lg:flex lg:flex-col">
           <div className="mb-10">
@@ -35,7 +54,7 @@ export default function DashboardLayout() {
                 key={label}
                 to={to}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition ${
+                  `flex items-center gap-3 rounded-2xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] transition ${
                     isActive
                       ? "bg-white/10 text-teal-200 shadow-brand"
                       : "text-slate-400 hover:bg-white/5 hover:text-slate-100"
@@ -89,13 +108,8 @@ export default function DashboardLayout() {
               ))}
             </nav>
           </header>
-          <main className="flex-1 overflow-y-auto bg-gradient-to-b from-transparent to-black/40 px-4 py-8 sm:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className="mx-auto w-full max-w-5xl"
-            >
+          <main className={`flex-1 overflow-y-auto bg-gradient-to-b from-transparent to-black/40 ${paddingClass}`}>
+            <motion.div className={`mx-auto w-full ${containerWidth}`} {...motionProps}>
               <Outlet />
             </motion.div>
           </main>
